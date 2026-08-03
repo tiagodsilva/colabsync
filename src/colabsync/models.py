@@ -15,4 +15,4 @@ class MLP(nnx.Module):
 @nnx.jit
 def loss_fn(m: MLP, x: jax.Array, y: jax.Array):
     y_pred = m(x)
-    return jnp.mean((y_pred - y) ** 2)
+    return jnp.mean(jnp.sum((y_pred - y) ** 2, axis=-1))
