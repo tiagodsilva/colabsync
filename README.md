@@ -29,3 +29,5 @@ ok 18 files
 [colab] Stopping session 'dev'...
 [colab] Session terminated.
 ```
+
+*Observation*: This is only appropriate if your repository fits into the default limit that Colab allows for uploads (possibly a couple of MBs).

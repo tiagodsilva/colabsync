@@ -13,19 +13,20 @@ def create_and_erase(pathname):
     return path
 
 
+root = pathlib.Path("/content")
+
 # Create a staging path to fetch the repository
-staging = create_and_erase("/content/_staging")
-tarfile.open("/content/repo.tgz").extractall(staging, filter="data")
+staging = create_and_erase(root.joinpath("_staging"))
+tarfile.open(root.joinpath("repo.tgz")).extractall(staging, filter="data")
 
 
 # Get project's name from pyproject.toml
 name = tomllib.loads(staging.joinpath("pyproject.toml").read_text())
 name = name["project"]["name"]
-root = pathlib.Path("/content")
 
 # Extract the repository to /content/{name}
-t = create_and_erase(f"/content/{name}")
-tarfile.open("/content/repo.tgz").extractall(t, filter="data")
+t = create_and_erase(root.joinpath(f"{name}"))
+tarfile.open(root.joinpath("repo.tgz")).extractall(t, filter="data")
 print("ok", sum(1 for _ in t.rglob("*") if _.is_file()), "files")
 
 # Include /content/{name} in the Python path
