@@ -25,7 +25,7 @@ The observed output should resemble the following:
 ok 18 files
 [colab] Using unique session 'dev'.
 [CudaDevice(id=0)]
-8.098349
+16.196697
 [colab] Stopping session 'dev'...
 [colab] Session terminated.
 ```
